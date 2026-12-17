@@ -38,7 +38,9 @@ import(ggplot2)
 import(shinydashboard)
 importFrom(grDevices,colorRampPalette)
 importFrom(magrittr,"%>%")
-importFrom(shinyAce,aceEditor)
-importFrom(shinyAce,updateAceEditor)
+importFrom(shinyAce,
+  aceEditor,
+  updateAceEditor
+)
 importFrom(shinycssloaders,withSpinner)
 importFrom(tools,file_ext)
