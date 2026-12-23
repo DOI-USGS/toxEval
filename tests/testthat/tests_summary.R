@@ -463,3 +463,25 @@ test_that("Testing levels", {
     )
   )
 })
+
+test_that("Missing ACC or filtered_ep gives informative error", {
+  expect_error(
+    get_chemical_summary(tox_list),
+    "No 'ACC' or 'tox_list\\$benchmarks' data provided"
+  )
+  expect_error(
+    get_chemical_summary(tox_list, ACC),
+    "No 'filtered_ep' data frame provided"
+  )
+  expect_error(
+    get_chemical_summary(tox_list, ACC, NULL),
+    "No 'filtered_ep' data frame provided"
+  )
+
+  bench <- ACC[1:20, c("CAS", "endPoint", "ACC_value", "chnm")]
+  tox_list_bench <- suppressMessages(as.toxEval(tox_list, benchmarks = bench))
+  bench_summary <- get_chemical_summary(tox_list_bench)
+  expect_s3_class(bench_summary, "data.frame")
+  expect_gt(nrow(bench_summary), 0)
+  expect_true(all(bench_summary$Bio_category == "Benchmarks"))
+})
