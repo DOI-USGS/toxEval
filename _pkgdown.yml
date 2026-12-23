@@ -32,8 +32,6 @@ navbar:
     href: articles/PrepareData.html
   - text: Articles
     menu:
-      - text: Shiny App
-        href: articles/shinyApp.html
       - text: Exploring Benchmarks
         href: articles/benchmarks.html
       - text: Prepare Data in R
@@ -82,7 +80,6 @@ reference:
       - rank_sites
       - endpoint_hits
       - make_tox_map
-      - explore_endpoints
       - plot_tox_endpoints2
   - title: Utility Functions
     desc: Functions to help
