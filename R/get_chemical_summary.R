@@ -79,8 +79,26 @@ get_chemical_summary <- function(tox_list, ACC = NULL, filtered_ep = "All",
 
   if (is.null(ACC)) {
     ACC <- tox_list[["benchmarks"]]
+    if (is.null(ACC)) {
+      stop(
+        "No 'ACC' or 'tox_list$benchmarks' data provided. ",
+        "Supply 'ACC' and 'filtered_ep', or include a Benchmarks tab in 'tox_list'."
+      )
+    }
+    if (is.null(filtered_ep) || (!is.data.frame(filtered_ep) && !identical(filtered_ep, "All"))) {
+      stop("'filtered_ep' must be a data frame (from filter_groups()) or \"All\".")
+    }
     ACC <- dplyr::select(ACC, CAS, endPoint, ACC_value, groupCol)
   } else {
+    if (!is.data.frame(ACC)) {
+      stop("'ACC' must be a data frame (from get_ACC()).")
+    }
+    if (is.null(filtered_ep) || identical(filtered_ep, "All") || !is.data.frame(filtered_ep)) {
+      stop(
+        "No 'filtered_ep' data frame provided. ",
+        "Supply 'filtered_ep' (from filter_groups()) when providing 'ACC'."
+      )
+    }
     ACC <- dplyr::select(ACC, CAS, endPoint, ACC_value)
   }
   
