@@ -41,7 +41,6 @@ Imports:
     leaflet  (>= 1.0.0),
     ggplot2 (>= 3.0.0),
     magrittr,
-    shiny,
     RColorBrewer,
     readxl,
     tools,
