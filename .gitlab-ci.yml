@@ -107,8 +107,6 @@ pages:
   only: 
     - main
   script:
-    - echo -e "options(repos=c(DEV = '${DEV}', CRAN = '${CRAN}'));" >> $R_PROFILE
-    - Rscript -e 'install.packages("toxEval", repos = Sys.getenv("DEV")); packageVersion("toxEval"); source("deploy_simple.R")'
     - Rscript -e 'pkgdown::build_site(override = list(destination = "public"))'
   artifacts:
     paths:
